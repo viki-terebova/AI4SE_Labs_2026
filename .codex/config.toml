@@ -1,0 +1,9 @@
+developer_instructions = "Keep answers concise."
+
+[mcp_servers.week8]
+command = "python"
+args = ["mcp/server.py"]
+enabled_tools = ["week8_status"]
+
+[mcp_servers.week8.tools.week8_status]
+approval_mode = "approve"

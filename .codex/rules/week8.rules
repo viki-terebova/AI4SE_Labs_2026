@@ -1,0 +1,5 @@
+prefix_rule(
+    pattern = ["git", "status"],
+    decision = "forbidden",
+    justification = "Task 8 test: git status is blocked.",
+)
