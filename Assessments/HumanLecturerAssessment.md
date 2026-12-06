@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 4.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: I can't recover your involvement from the notes, but we have 3 suggested architectures with pros and cons, and a ruling decision
+
+## Task 2
+- Awarded: 1b
+- Commentary: nice revisions that added neccessary parts initially missed (pros/cons,...); ADR is straightforward and understandable, but explicit statement on why the final decision was made the way it was is missing
+
+## Task 3
+- Awarded: 2b
+- Commentary: nice that the skill lead to better and faster results, at least in some aspects; in general, after you have spent a lengthy session conversing with your LLM solving a problem or task, you can persist the lessons learnt as a skill, enabling you to solve similar task with less conversation and simpler prompt - of course, it always depends in your intentions, concrete problem, and your environment; careful about Slovak in skills - you do use only simple letters, so the problem of unusual characters is solved, but morphological richness (pekny/pekneho/peknemu/....) can lead to trouble discovering skill, especially if you apply grep-searching patterns; of course, skills are primarily for you, so unless transferability is your intention, they are allright that way, especially if you find that they work well in your setup, and machine translation is easy to do; workflow in the skill is rather simple, but that much more general; the RULES section is nice, maybe QUALITY CHECKS or something like that might improve it further, or at least guard consistency across problem instances; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
