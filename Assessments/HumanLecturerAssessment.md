@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: nice that the skill lead to better and faster results, at least in some aspects; in general, after you have spent a lengthy session conversing with your LLM solving a problem or task, you can persist the lessons learnt as a skill, enabling you to solve similar task with less conversation and simpler prompt - of course, it always depends in your intentions, concrete problem, and your environment; careful about Slovak in skills - you do use only simple letters, so the problem of unusual characters is solved, but morphological richness (pekny/pekneho/peknemu/....) can lead to trouble discovering skill, especially if you apply grep-searching patterns; of course, skills are primarily for you, so unless transferability is your intention, they are allright that way, especially if you find that they work well in your setup, and machine translation is easy to do; workflow in the skill is rather simple, but that much more general; the RULES section is nice, maybe QUALITY CHECKS or something like that might improve it further, or at least guard consistency across problem instances; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 4.25b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; nice touch about .git cleanup
+
+## Task 2
+- Awarded: 0.5b
+- Commentary: for source codes, it would be more interesting to employ AST-aware chunking; also you can process non-code files as well - they may contain relevant information; great that you augment your line-based chunking with chunk overlap - this helps avoid context-based information loss
+
+## Task 3
+- Awarded: 1b
+- Commentary: hashing tokens is a bit unusual (but valid) way to obtain embeddings; TF-IDF is more common, or even better, (at least a small) embedder model; for storage, vector database would have been more interesting over plain JSON
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 1b
+- Commentary: nice that your setup works for most cases and that you identified the failing one
+
+## Bonus 1
+- Awarded: 0.75b
+- Commentary: you are right that deterministic dependency identification is better for exact code tasks - embeddings in this case can provide extra context e.g. for repository-level consistency; nice that you mention dynamic context size; good that you acknowledge need for AST-based chunking
