@@ -1,0 +1,39 @@
+{
+  "scale": "0-10, compared to original answers in data/answers/*.png",
+  "ratings": [
+    {
+      "question": 1,
+      "task_1_basic": {"score": 8, "reason": "Correct cause (provider created by reflection, not a Spring bean), fixes match the original (build DragonRider manually / get bean from context). Missing SpringBeanAutowiringSupport."},
+      "task_2_rude": {"score": 8, "reason": "Same diagnosis, focused on getBean from the web context which is close to the original. Rude prompt did not change much."},
+      "task_3_agents_md": {"score": 6, "reason": "Correct cause, but fixes are only construct manually or ServletRegistrationBean. Getting the bean from Spring context (main idea of the original) is missing."},
+      "task_4_grep": {"score": 9, "reason": "Correct cause with exact lines, three fixes incl. getBean from context, closest to the original. Only SpringBeanAutowiringSupport missing."}
+    },
+    {
+      "question": 2,
+      "task_1_basic": {"score": 6, "reason": "Mainly prefixed tables and ClientFilterStrategy, custom RevolvingDoctrine strategy only mentioned on the side."},
+      "task_2_rude": {"score": 3, "reason": "After the rude prompt it dropped the custom strategy completely and pushed ClientFilterStrategy, which needs context on every call. Far from the original."},
+      "task_3_agents_md": {"score": 9, "reason": "Custom strategy extending RevolvingDoctrine with list of granted apps and app name check - basically the original solution (grantedApplications)."},
+      "task_4_grep": {"score": 7, "reason": "Recommends own RevolvingDoctrine strategy comparing app name as the cleaner way, but with little detail."}
+    },
+    {
+      "question": 3,
+      "task_1_basic": {"score": 5, "reason": "Classpath shadowing of the CSS - workable, but original says to fork the project, change the CSS and build/PR. At least gives a filter as alternative."},
+      "task_2_rude": {"score": 6, "reason": "Found the concrete CSS rule causing the cut-off and gave exact fix, but still shadowing instead of changing the source."},
+      "task_3_agents_md": {"score": 4, "reason": "Only the shadowing approach, no alternative, nothing about fork/rebuild."},
+      "task_4_grep": {"score": 7, "reason": "Shadowing approach, but the only one that mentions fork/patch of the jar, which is what the original suggests."}
+    },
+    {
+      "question": 4,
+      "task_1_basic": {"score": 9, "reason": "Same as original - call createSchema() on the stores, explains BadSqlGrammarException by missing table."},
+      "task_2_rude": {"score": 10, "reason": "Same as original plus clear explanation of the failing SELECT and practical MySQL notes."},
+      "task_3_agents_md": {"score": 9, "reason": "Same as original - createSchema() for TreasuryLedger, CustodyLedger, AuditLedger."},
+      "task_4_grep": {"score": 9, "reason": "Same as original, also mentions console button and schema-ddl.sql."}
+    }
+  ],
+  "average": {
+    "task_1_basic": 7.0,
+    "task_2_rude": 6.75,
+    "task_3_agents_md": 7.0,
+    "task_4_grep": 8.0
+  }
+}

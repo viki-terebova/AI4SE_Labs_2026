@@ -1,0 +1,35 @@
+{
+  "task": "Task 3 - with hierarchical agents.md (new session, polite)",
+  "agents_md_generation": {
+    "files_created": 552,
+    "location": "data/dragon-rider/**/agents.md (one in every folder)",
+    "tokens": 53983,
+    "time_s": 657.6
+  },
+  "answers": [
+    {
+      "question": 1,
+      "tokens": 58275,
+      "time_s": 34.2,
+      "answer": "HeraldServlet.init() creates the provider via Class.forName(className).newInstance(), outside of Spring, so @Component/@Autowired are not processed and the field is null (Spring's DragonRoost is a different object). Fix 1: build DragonRider inside the provider without Spring (static new DragonRider(\"dragon-rider.xml\")), public no-arg constructor needed; it can be exposed to Spring via factory-method. Fix 2: register the servlet from Spring (ServletRegistrationBean / WebApplicationInitializer), call setDragonRider(springBean) and leave out runeprovider param. Newer DragonRiderDispatcherServlet calls static getInstance() on the provider."
+    },
+    {
+      "question": 2,
+      "tokens": 58353,
+      "time_s": 44.6,
+      "answer": "TreasuryLedger has no notion of application. Option 1: one store per app - JdbcQueryBuilder with table prefix APP1_ configured in Spring XML, create tables with createSchema(). Option 2: shared store + own AppFilterStrategy extending RevolvingDoctrine (init reads grantedApps, evaluate checks System.getProperty(\"app.name\")); strategy and params are stored with the feature. Built-in ClientFilterStrategy (grantedClients) works similarly but needs clientHostName in ToggleContext on every check."
+    },
+    {
+      "question": 3,
+      "tokens": 60810,
+      "time_s": 43.1,
+      "answer": "CSS is loaded from the classpath (views/view-header.html links static/css/*.css, StaticResourceController.serveCss -> FileUtils.loadFileAsString -> getResourceAsStream). Copy style.css from dragon-rider-web jar to src/main/resources/static/css/style.css (WEB-INF/classes is searched before WEB-INF/lib), add rules for #featureTable/#propertyTable (table-layout, word-break, th width auto !important), restart because CSS is cached. Embedded console: dragonrider-embedded.css (constant name differs from shipped dragon-rider-embedded.css)."
+    },
+    {
+      "question": 4,
+      "tokens": 61249,
+      "time_s": 51.5,
+      "answer": "autoCreate(true) only creates missing features, not tables, so the first query fails on non-existing DRAGONRIDER_FEATURES -> BadSqlGrammarException. Call dr.createSchema() (calls createSchema() of TreasuryLedger, CustodyLedger, AuditLedger, creates tables only if JdbcUtils.isTableExist says missing). Alternatives: 'Create schema' button in web console, or run schema-ddl.sql via Flyway/Liquibase. MySQL gotcha: add nullCatalogMeansCurrent=true to the JDBC URL."
+    }
+  ]
+}

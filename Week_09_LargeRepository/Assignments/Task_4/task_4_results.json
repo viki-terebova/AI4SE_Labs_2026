@@ -1,0 +1,29 @@
+{
+  "task": "Task 4 - explicit grep commands + agents.md (new session)",
+  "answers": [
+    {
+      "question": 1,
+      "tokens": 52847,
+      "time_s": 37.6,
+      "answer": "HeraldServlet.init() instantiates the runeprovider class by reflection (newInstance), so it is not the Spring bean and @Autowired is never processed -> DragonRider is null. Fix 1: build DragonRider inside the provider without Spring. Fix 2: register servlet via ServletRegistrationBean and call setDragonRider(springBean). Fix 3: ApplicationContextAware holder with static context, provider does ctx.getBean(DragonRider.class) (ContextLoaderListener starts before servlets). Newer servlets call static getInstance() on the provider."
+    },
+    {
+      "question": 2,
+      "tokens": 49742,
+      "time_s": 46.9,
+      "answer": "Option 1: separate tables per app via JdbcQueryBuilder(\"DRAGONRIDER_\", \"_APP1\") (as in WillowLedgerRelicVaultPrefixTest) and createSchema(). Option 2: shared tables + ServerFilterStrategy (grantedServers, serverHostName in ToggleContext) or ClientFilterStrategy. Cleaner: own strategy extending RevolvingDoctrine which compares the application name."
+    },
+    {
+      "question": 3,
+      "tokens": 55515,
+      "time_s": 61.2,
+      "answer": "No CSS hook in dragon-rider-web; CSS is loaded from classpath (view-header.html -> static/css/style.css, StaticResourceController.serveCss -> FileUtils.loadFileAsString; embedded console ConsoleRenderer.getCSS -> RESOURCE_CSS_FILE). Copy style.css from the jar to src/main/resources/static/css/style.css (WEB-INF/classes wins over WEB-INF/lib) and add rules for #featureTable/.table (table-layout auto, word-wrap, overflow-x auto). Restart, CSS is cached. customCSS init-param is read but unused. Fallback: fork/patch the jar CSS or own filter."
+    },
+    {
+      "question": 4,
+      "tokens": 56015,
+      "time_s": 48.8,
+      "answer": "autoCreate(true) only creates missing features, not tables -> BadSqlGrammarException because DRAGONRIDER_FEATURES does not exist. Call dragonrider.createSchema() which calls createSchema() of TreasuryLedger, CustodyLedger and AuditLedger (checks isTableExist). Alternatives: 'create schema' button in console (HomeController OP_CREATE_SCHEMA) or run schema-ddl.sql. MySQL: nullCatalogMeansCurrent=true."
+    }
+  ]
+}

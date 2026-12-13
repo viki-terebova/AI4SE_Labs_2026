@@ -1,0 +1,9 @@
+# dragon-rider-rune-ward/src/main/java/org
+
+**Purpose:** Path segment leading to package `org.dragonrider` - grouping sub-packages `runeward`, `spring`.
+
+Module: `dragon-rider-rune-ward` | Source set: `main` | Java package: `org`
+
+## Subfolders
+
+- [`dragonrider/`](dragonrider/agents.md) - Package `org.dragonrider` grouping sub-packages `runeward`, `spring`.

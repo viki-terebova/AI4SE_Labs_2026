@@ -1,0 +1,29 @@
+{
+  "task": "Task 1 - basic",
+  "answers": [
+    {
+      "question": 1,
+      "tokens": 53791,
+      "time_s": 28.3,
+      "answer": "HeraldServlet.init() creates the RuneProvider itself via Class.forName(className).newInstance(), so DragonRoost is not a Spring bean and @Autowired is never processed -> field stays null. Fix 1: create DragonRider without Spring inside DragonRoost (new DragonRider(\"dragonrider.xml\")). Fix 2: in getDragonRider() get the bean from Spring: ContextLoader.getCurrentWebApplicationContext().getBean(\"dragon-rider\", DragonRider.class). Fix 3: register HeraldServlet via ServletRegistrationBean and call setDragonRider(dr), then init() skips the runeprovider lookup. Newer DragonRiderServlet calls a static getInstance() on the provider class."
+    },
+    {
+      "question": 2,
+      "tokens": 63756,
+      "time_s": 85.4,
+      "answer": "Option 1: separate tables per application - TreasuryLedger with new JdbcQueryBuilder(\"APP1_\", \"\") prefix, so each app has its own FEATURES table. Option 2: one shared store and a toggle strategy - ClientFilterStrategy(\"App1\") on the feature, app passes its name as clientHostName in ToggleContext (dr.check(\"TestFeature\", ctx)). ServerFilterStrategy if apps run on different hosts, or a custom strategy extending RevolvingDoctrine (init/evaluate with grantedApps list). Simpler alternative: prefix feature names or use feature groups per app."
+    },
+    {
+      "question": 3,
+      "tokens": 76925,
+      "time_s": 35.8,
+      "answer": "The CSS is packaged inside the dragon-rider-web jar and loaded from classpath (embedded HeraldServlet: ?rsc=css via ConsoleRenderer.getCSS(), Bootstrap tables; DragonRiderServlet: static/css/style.css). Fix: shadow the resource - copy the CSS file to the same path in src/main/resources (WEB-INF/classes is before jars), add own .table rules, restart (CSS is cached). customCSS init-param is not used by templates. Alternative: servlet Filter that injects own <link> before </head>."
+    },
+    {
+      "question": 4,
+      "tokens": 90863,
+      "time_s": 34.2,
+      "answer": "Nothing in the config creates the tables. autoCreate(true) only inserts missing features, not tables, so INSERT into DRAGONRIDER_FEATURES fails with BadSqlGrammarException. Call createSchema() yourself - TreasuryLedger, CustodyLedger, AuditLedger implement createSchema(), or DragonRider.createSchema() calls all of them. Or run schema-ddl.sql from dragon-rider-core via Flyway/Liquibase. Also MySQL Connector/J 8 trap: add nullCatalogMeansCurrent=true to the URL, otherwise isTableExist can find tables in another database and skip creation."
+    }
+  ]
+}
