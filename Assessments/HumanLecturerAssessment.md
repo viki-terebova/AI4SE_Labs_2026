@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 0.75b
 - Commentary: you are right that deterministic dependency identification is better for exact code tasks - embeddings in this case can provide extra context e.g. for repository-level consistency; nice that you mention dynamic context size; good that you acknowledge need for AST-based chunking
+
+# Week 08 Dissecting
+- Awarded: 5b out of 5b
+- Commentary: task 8 - super cool to see a structured rule, the ones I mostly see are just natural language constraints that would normally be part of prompt (such rules are of course just as valid both for this task and real-world development)
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 0b
